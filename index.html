@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ayo Berbijak Media Sosial</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #5c4033, #8b5e3c, #d2b48c);
+      position:relative;
+    }
+
+    .container{
+      width:90%;
+      max-width:600px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border-radius:30px;
+      padding:40px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+      border:2px solid rgba(255,255,255,0.2);
+      position:relative;
+      z-index:2;
+    }
+
+    h1{
+      color:#fff8f0;
+      font-size:2rem;
+      margin-bottom:15px;
+    }
+
+    p{
+      color:#fff8f0;
+      font-size:1.1rem;
+      margin-bottom:30px;
+      line-height:1.6;
+    }
+
+    .buttons{
+      position:relative;
+      height:120px;
+    }
+
+    button{
+      padding:14px 35px;
+      border:none;
+      border-radius:50px;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    #yesBtn{
+      background:#6f4e37;
+      color:white;
+      margin-right:15px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn:hover{
+      transform:scale(1.08);
+      background:#5a3d2b;
+    }
+
+    #noBtn{
+      background:#fff8f0;
+      color:#6f4e37;
+      position:absolute;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .message{
+      margin-top:25px;
+      font-size:1.2rem;
+      color:#fff;
+      font-weight:bold;
+      display:none;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* Sticker lucu */
+    .sticker{
+      position:absolute;
+      font-size:50px;
+      animation: float 4s ease-in-out infinite;
+      z-index:1;
+    }
+
+    .s1{
+      top:40px;
+      left:50px;
+    }
+
+    .s2{
+      top:80px;
+      right:70px;
+      animation-delay:1s;
+    }
+
+    .s3{
+      bottom:70px;
+      left:80px;
+      animation-delay:2s;
+    }
+
+    .s4{
+      bottom:50px;
+      right:60px;
+      animation-delay:3s;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    .heart{
+      position:absolute;
+      color:white;
+      font-size:20px;
+      animation: fly 4s linear infinite;
+      opacity:0.7;
+    }
+
+    @keyframes fly{
+      0%{
+        transform:translateY(100vh) scale(0);
+        opacity:0;
+      }
+      50%{
+        opacity:0.8;
+      }
+      100%{
+        transform:translateY(-100px) scale(1.5);
+        opacity:0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticker -->
+  <div class="sticker s1">📱</div>
+  <div class="sticker s2">🤎</div>
+  <div class="sticker s3">✨</div>
+  <div class="sticker s4">😊</div>
+
+  <div class="container">
+    <h1>Ayo Berbijak di Media Sosial 🤎</h1>
+
+    <p>
+      Gunakan media sosial untuk menyebarkan hal positif,
+      saling menghargai, dan menjaga etika dalam berkomentar.
+      Apakah kamu siap menjadi pengguna media sosial yang bijak?
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">Ya 🤍</button>
+      <button id="noBtn">Tidak 🙈</button>
+    </div>
+
+    <div class="message" id="message">
+      🌟 Hebat! Kamu adalah pengguna media sosial yang bijak,
+      sopan, dan membawa energi positif untuk orang lain 🤎✨
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // Tombol tidak kabur
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.floor(Math.random() * 300);
+      const y = Math.floor(Math.random() * 80);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Jika tekan ya
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+
+      // efek hati
+      for(let i = 0; i < 20; i++){
+        createHeart();
+      }
+    });
+
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "🤎";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+  </script>
+
+</body>
+  </html>
